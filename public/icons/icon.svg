@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Any-purpose launcher icon: green ledger book with a microphone -->
+  <rect width="512" height="512" rx="112" fill="#16a34a" />
+  <path d="M144 120h176a32 32 0 0 1 32 32v216a32 32 0 0 0-32-32H144V120Z" fill="#ffffff" />
+  <path d="M184 184h96M184 232h96M184 280h56" stroke="#15803d" stroke-width="19" stroke-linecap="round" />
+  <circle cx="352" cy="336" r="96" fill="#15803d" />
+  <rect x="333" y="284" width="38" height="72" rx="19" fill="#ffffff" />
+  <path d="M310 346a42 42 0 0 0 84 0" stroke="#ffffff" stroke-width="15" stroke-linecap="round" fill="none" />
+  <path d="M352 390v24" stroke="#ffffff" stroke-width="15" stroke-linecap="round" />
+</svg>

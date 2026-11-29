@@ -1,0 +1,152 @@
+rules_version = '2';
+
+// ---------------------------------------------------------------------------
+// Dukaan Udhaar Agent security rules
+// A signed-in shopkeeper may only touch documents under shops/{their own uid}.
+// Field types are validated on every write.
+// ---------------------------------------------------------------------------
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function isString(v, minLen, maxLen) {
+      return v is string && v.size() >= minLen && v.size() <= maxLen;
+    }
+
+    function optionalString(v, maxLen) {
+      return !(v is string) || v.size() <= maxLen;
+    }
+
+    function isNumber(v) {
+      return v is number;
+    }
+
+    function isTimestamp(v) {
+      return v is timestamp;
+    }
+
+    function validTemplates(t) {
+      return t is map
+        && isString(t.receipt, 1, 2000)
+        && isString(t.reminder, 1, 2000)
+        && isString(t.payment, 1, 2000);
+    }
+
+    function validShop(data) {
+      return isString(data.name, 1, 80)
+        && isString(data.ownerName, 0, 80)
+        && data.language in ['ur', 'en']
+        && data.theme in ['light', 'dark', 'system']
+        && data.voiceReplies is bool
+        && isNumber(data.reminderDays)
+        && data.reminderDays >= 1
+        && data.reminderDays <= 365
+        && validTemplates(data.templates)
+        && data.onboardingComplete is bool
+        && isTimestamp(data.createdAt);
+    }
+
+    // ---- shop profile -----------------------------------------------------
+    match /shops/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid) && validShop(request.resource.data);
+      allow update: if isOwner(uid)
+        && validShop(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if false;
+
+      // ---- customers ------------------------------------------------------
+      match /customers/{customerId} {
+        function validCustomer(data) {
+          return isString(data.name, 1, 80)
+            && optionalString(data.nickname, 80)
+            && optionalString(data.phone, 20)
+            && isNumber(data.balance)
+            && data.deleted is bool
+            && isTimestamp(data.createdAt);
+        }
+
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) && validCustomer(request.resource.data);
+        allow update: if isOwner(uid) && validCustomer(request.resource.data);
+        // Soft delete only: hard deletes are blocked so the ledger stays auditable.
+        allow delete: if false;
+      }
+
+      // ---- products -------------------------------------------------------
+      match /products/{productId} {
+        function validProduct(data) {
+          return isString(data.name, 1, 80)
+            && data.aliases is list
+            && data.aliases.size() <= 20
+            && isNumber(data.price)
+            && data.price >= 0
+            && data.unit in ['kg', 'litre', 'piece', 'packet', 'dozen']
+            && isNumber(data.stock)
+            && isNumber(data.lowStockAt)
+            && data.lowStockAt >= 0
+            && data.deleted is bool
+            && isTimestamp(data.createdAt);
+        }
+
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) && validProduct(request.resource.data);
+        allow update: if isOwner(uid) && validProduct(request.resource.data);
+        allow delete: if false;
+      }
+
+      // ---- transactions ---------------------------------------------------
+      match /transactions/{txId} {
+        function validItem(item) {
+          return item is map
+            && isString(item.name, 1, 80)
+            && isNumber(item.qty)
+            && item.qty >= 0
+            && isString(item.unit, 1, 20)
+            && isNumber(item.price)
+            && item.price >= 0
+            && isNumber(item.total);
+        }
+
+        function validTx(data) {
+          return isString(data.customerId, 1, 100)
+            && isString(data.customerName, 1, 80)
+            && data.type in ['credit', 'payment']
+            && data.items is list
+            && data.items.size() <= 50
+            && isNumber(data.amount)
+            && data.amount >= 0
+            && optionalString(data.note, 500)
+            && data.source in ['voice', 'manual']
+            && optionalString(data.transcript, 4000)
+            && data.deleted is bool
+            && isTimestamp(data.createdAt);
+        }
+
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) && validTx(request.resource.data);
+        // Edits/soft-deletes keep the same document id and only change fields.
+        allow update: if isOwner(uid) && validTx(request.resource.data);
+        allow delete: if false;
+      }
+
+      // ---- audit log ------------------------------------------------------
+      match /auditLog/{logId} {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid)
+          && isString(request.resource.data.action, 1, 60)
+          && isString(request.resource.data.targetType, 1, 40)
+          && isString(request.resource.data.targetId, 1, 200)
+          && isTimestamp(request.resource.data.createdAt);
+        allow update, delete: if false;
+      }
+    }
+  }
+}
