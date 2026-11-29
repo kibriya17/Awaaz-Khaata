@@ -3,9 +3,9 @@
  * This object defines the key set; `en.ts` must mirror it exactly.
  */
 export const ur = {
-  appName: 'دکان ادھار ایجنٹ',
-  shortName: 'ادھار',
-  tagline: 'بولیں اور ادھار لکھوائیں — حساب ہمیشہ درست',
+  appName: 'آواز کھاتہ',
+  shortName: 'کھاتہ',
+  tagline: 'بولیں، کھاتہ خود لکھا جائے — حساب ہمیشہ درست',
 
   // ---- auth ----
   login: 'لاگ ان',
@@ -15,7 +15,7 @@ export const ur = {
   shopName: 'دکان کا نام',
   ownerName: 'مالک کا نام',
   tryDemo: 'ڈیمو دیکھیں',
-  demoHint: 'جج کے لیے: ایک ٹیپ میں ڈیمو دکان میں داخل ہوں',
+  demoHint: 'ایک ٹیپ میں ڈیمو دکان دیکھیں',
   demoNotConfigured:
     'ڈیمو اکاؤنٹ سیٹ نہیں ہے۔ .env میں VITE_DEMO_EMAIL اور VITE_DEMO_PASSWORD ڈالیں۔',
   continueWithGoogle: 'Google سے جاری رکھیں',
@@ -123,6 +123,9 @@ export const ur = {
   sortBalance: 'بیلنس',
   sortName: 'نام',
   sortRecent: 'حالیہ',
+  prevPage: 'پچھلا صفحہ',
+  nextPage: 'اگلا صفحہ',
+  paginationLabel: 'صفحہ بدلیں',
   overdueOnly: 'صرف بقایا',
   overdue: 'بقایا',
   noCustomers: 'ابھی کوئی گاہک نہیں',
@@ -208,7 +211,7 @@ export const ur = {
   voiceTitle: 'آواز سے لکھیں',
   micLabel: 'مائیک کھولیں',
   micExplain:
-    'آواز سے لکھنے کے لیے مائیک کی اجازت چاہیے۔ آپ کی آواز صرف سمجھنے کے لیے Gemini کو بھیجی جاتی ہے اور محفوظ نہیں رہتی۔',
+    'آواز سے لکھنے کے لیے مائیک کی اجازت چاہیے۔ آپ کی آواز صرف کمانڈ سمجھنے کے لیے بھیجی جاتی ہے، محفوظ نہیں کی جاتی۔',
   recording: 'سن رہا ہوں…',
   understanding: 'سمجھ رہا ہوں…',
   aiSlow: 'تھوڑا وقت لگ رہا ہے — انٹرنیٹ سست ہو سکتا ہے۔ انتظار کریں یا نیچے لکھ کر بھیجیں۔',
@@ -221,23 +224,23 @@ export const ur = {
   micDenied: 'مائیک کی اجازت نہیں ملی۔ براؤزر میں مائیک کی اجازت دیں یا نیچے لکھ کر بھیجیں۔',
   micUnsupported: 'اس براؤزر میں آواز ریکارڈ نہیں ہو سکتی۔ لکھ کر بھیجیں۔',
   offlineVoice: 'آواز کے لیے انٹرنیٹ ضروری ہے۔ آپ آف لائن ہیں — لکھ کر یا دستی اندراج سے کام کریں۔',
-  aiError: 'AI سے رابطہ نہیں ہو سکا۔ دوبارہ کوشش کریں یا دستی اندراج کریں۔',
+  aiError: 'آواز سروس سے رابطہ نہیں ہو سکا۔ دوبارہ کوشش کریں یا دستی اندراج کریں۔',
   aiQuota:
-    'AI کی حد پوری ہو گئی۔ کچھ دیر بعد کوشش کریں، یا .env میں مفت Groq key (VITE_GROQ_API_KEY) لگا کر provider بدل لیں۔',
-  aiBlocked: 'AI کی اجازت نہیں ملی۔ Firebase میں AI Logic اور App Check کی ترتیب دیکھیں۔',
+    'آواز سروس کی حد پوری ہو گئی۔ کچھ دیر بعد کوشش کریں، یا .env میں مفت Groq key (VITE_GROQ_API_KEY) لگا کر سروس بدل لیں۔',
+  aiBlocked: 'آواز سروس تک رسائی نہیں ملی۔ Firebase میں AI Logic اور App Check کی ترتیب دیکھیں۔',
   aiGroqKey:
     'Groq نے یہ key مسترد کر دی (401)۔ .env میں VITE_GROQ_API_KEY چیک کریں — مکمل key gsk_ سے شروع ہونی چاہیے — پھر دوبارہ build کر کے کھولیں (Vite key کو build کے وقت bundle میں لکھتا ہے)۔',
   aiNotEnabled:
-    'اس پروجیکٹ میں AI Logic (Gemini) آن نہیں ہے۔ Firebase Console → Build → AI Logic → Get started چلا کر “Gemini Developer API” منتخب کریں، پھر دوبارہ کوشش کریں۔',
+    'اس پروجیکٹ میں آواز سروس آن نہیں ہے۔ Firebase Console → Build → AI Logic → Get started چلا کر “Gemini Developer API” منتخب کریں، پھر دوبارہ کوشش کریں۔',
   aiAppCheck:
     'App Check کی اجازت نہیں ملی۔ Console → App Check میں web app کو reCAPTCHA v3 سے رجسٹر کریں اور localhost کے لیے debug token شامل کریں۔',
   aiTimeout:
-    'AI نے وقت پر جواب نہیں دیا۔ انٹرنیٹ اور Firebase App Check چیک کر کے دوبارہ کوشش کریں۔',
-  aiStatus: 'AI کنکشن',
-  aiStatusHint: 'Gemini (Firebase AI Logic) سے رابطہ چیک کریں — mic کی غلطیوں کی جڑ یہیں پکڑی جائے گی۔',
-  aiTest: 'AI ٹیسٹ کریں',
+    'آواز سروس نے وقت پر جواب نہیں دیا۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔',
+  aiStatus: 'آواز سروس',
+  aiStatusHint: 'سروس سے رابطہ چیک کریں — مائیک کی غلطیوں کی جڑ یہیں پکڑی جائے گی۔',
+  aiTest: 'سروس ٹیسٹ کریں',
   aiTesting: 'ٹیسٹ ہو رہا ہے…',
-  aiOk: 'AI جواب دے رہا ہے ✓',
+  aiOk: 'سروس جواب دے رہی ہے ✓',
   samajhNahi: 'سمجھ نہیں آیا — دوبارہ بولیں یا لکھیں۔',
   understood: 'آپ کی بات',
   replyLabel: 'جواب',
@@ -293,7 +296,7 @@ export const ur = {
 
   // ---- settings ----
   voiceReplies: 'آواز میں جواب',
-  voiceRepliesHint: 'ایجنٹ اپنا جواب بول کر بھی سنائے',
+  voiceRepliesHint: 'جواب بول کر بھی سنایا جائے',
   reminderDaysLabel: 'یاد دہانی کے دن',
   reminderDaysHint: 'اتنے دن ادائیگی نہ ہو تو گاہک یاد دہانیوں میں شامل ہوگا',
   templatesTitle: 'وٹس ایپ پیغامات',
@@ -315,7 +318,7 @@ export const ur = {
   installOpenHint: 'آپ براؤزر مینو سے بھی “Install app” منتخب کر سکتے ہیں۔',
   offlineBanner: 'آپ آف لائن ہیں — اندراج محفوظ ہو کر بعد میں سنک ہو جائیں گے',
   demoData: 'ڈیمو ڈیٹا',
-  demoDataHint: 'جج کے لیے 12 گاہک، 15 اشیاء اور 30 دن کے 60 اندراج شامل کریں۔',
+  demoDataHint: '12 گاہک، 15 اشیاء اور 30 دن کے 60 اندراج شامل کریں۔',
   seedDemo: 'ڈیمو ڈیٹا لوڈ کریں',
   seeding: 'ڈیمو ڈیٹا بن رہا ہے…',
   seedDone: 'ڈیمو ڈیٹا تیار ہے',

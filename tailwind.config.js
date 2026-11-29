@@ -26,7 +26,8 @@ export default {
       minHeight: { tap: '48px' },
       minWidth: { tap: '48px' },
       boxShadow: {
-        card: '0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px -12px rgba(15, 23, 42, 0.18)',
+        card: '0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 30px -18px rgba(15, 23, 42, 0.28)',
+        lift: '0 2px 4px rgba(15, 23, 42, 0.04), 0 18px 40px -20px rgba(22, 163, 74, 0.35)',
       },
     },
   },

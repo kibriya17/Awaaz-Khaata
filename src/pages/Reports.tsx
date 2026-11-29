@@ -82,7 +82,7 @@ export default function Reports() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold">{t('navReports')}</h1>
+      <h1 className="page-title">{t('navReports')}</h1>
 
       <div className="grid grid-cols-3 gap-2" role="group" aria-label={t('navReports')}>
         {PERIODS.map((item) => (

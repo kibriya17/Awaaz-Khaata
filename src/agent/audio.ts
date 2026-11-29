@@ -34,8 +34,16 @@ export class VoiceRecorder {
   async start(): Promise<void> {
     if (!isAudioRecordingSupported()) throw new Error('unsupported')
 
+    // 48 kHz + automatic gain keeps quiet shop-counter speech audible; echo and
+    // noise suppression matter far more than stereo for a single speaker.
     this.stream = await navigator.mediaDevices.getUserMedia({
-      audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 },
+      audio: {
+        echoCancellation: true,
+        noiseSuppression: true,
+        autoGainControl: true,
+        channelCount: 1,
+        sampleRate: 48_000,
+      },
     })
 
     const preferred = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus']

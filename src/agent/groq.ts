@@ -80,8 +80,28 @@ async function request(path: string, init: RequestInit, timeoutMs: number): Prom
   }
 }
 
-/** Speech → text. Whisper accepts the browser's recording formats directly. */
-export async function transcribeAudio(blob: Blob, lang: Lang, timeoutMs: number): Promise<string> {
+/** Urdu/Arabic-Indic digits → ASCII so quantities parse the same way everywhere. */
+function toAsciiDigits(text: string): string {
+  return text.replace(/[\u0660-\u0669\u06F0-\u06F9]/g, (digit) => {
+    const code = digit.charCodeAt(0)
+    return String(code >= 0x06f0 ? code - 0x06f0 : code - 0x0660)
+  })
+}
+
+/**
+ * Speech → text. Whisper accepts the browser's recording formats directly.
+ *
+ * `vocabulary` is passed as Whisper's `prompt` — a short list of the shop's
+ * customer/product names plus the words the shopkeeper actually uses. Whisper
+ * conditions the decode on that text, which is the single biggest accuracy win
+ * for names ("Aslam", "cheeni", "doodh") and for Roman spellings.
+ */
+export async function transcribeAudio(
+  blob: Blob,
+  lang: Lang,
+  timeoutMs: number,
+  vocabulary = '',
+): Promise<string> {
   const type = blob.type.toLowerCase()
   const extension = type.includes('mp4') ? 'mp4' : type.includes('ogg') ? 'ogg' : 'webm'
   const form = new FormData()
@@ -90,6 +110,7 @@ export async function transcribeAudio(blob: Blob, lang: Lang, timeoutMs: number)
   form.append('language', lang === 'ur' ? 'ur' : 'en')
   form.append('response_format', 'json')
   form.append('temperature', '0')
+  if (vocabulary.trim()) form.append('prompt', vocabulary.trim().slice(0, 800))
 
   // FormData must not set Content-Type: the browser adds the multipart boundary.
   const response = await request(
@@ -98,7 +119,7 @@ export async function transcribeAudio(blob: Blob, lang: Lang, timeoutMs: number)
     timeoutMs,
   )
   const json = (await response.json()) as { text?: string }
-  return (json.text ?? '').trim()
+  return toAsciiDigits((json.text ?? '').trim())
 }
 
 /* -------------------------------------------------------------------------- */

@@ -257,6 +257,27 @@ hashed assets, no-cache for HTML and `sw.js`.
 npm i --no-save sharp && npm run icons && npm prune
 ```
 
+### Android APK (testing build)
+
+`android/` is a Capacitor project wrapping the same web build, so the app can be
+tested as a real APK. `MainActivity` asks for the microphone permission at first
+launch, which is what the in-app recorder needs inside a WebView.
+
+```bash
+npm run apk            # → apk/awaaz-khaata-debug.apk
+```
+
+The script builds the web bundle, copies it into `android/`, regenerates the
+launcher icons and splash screen from the SVG logo, then runs
+`gradlew assembleDebug`. It expects JDK 17 and an Android SDK with platform 35
+and build-tools 35.0.0 (this machine keeps both in the git-ignored
+`.android-tools/`); otherwise set `JAVA_HOME` and `ANDROID_HOME` first.
+
+Install it with `adb install -r apk/awaaz-khaata-debug.apk`, or copy the file to
+the phone and open it (allow "install unknown apps"). The APK is signed with the
+Android debug key — fine for testing, but Play Store uploads need a signed
+release build from Android Studio.
+
 ## 11. Demo login
 
 ```

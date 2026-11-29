@@ -1,7 +1,7 @@
 /** App logo: a green ledger book with a microphone, matching the PWA icon. */
 export default function Logo({ className = 'h-14 w-14' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 64 64" className={className} role="img" aria-label="Dukaan Udhaar Agent">
+    <svg viewBox="0 0 64 64" className={className} role="img" aria-label="Awaaz Khaata">
       <rect x="1" y="1" width="62" height="62" rx="16" fill="#16a34a" />
       <path d="M18 15h22a4 4 0 0 1 4 4v27a4 4 0 0 0-4-4H18V15Z" fill="#ffffff" fillOpacity="0.96" />
       <path d="M18 15v31h22a4 4 0 0 1 4 4V19a4 4 0 0 0-4-4H18Z" fill="#dcfce7" fillOpacity="0.35" />

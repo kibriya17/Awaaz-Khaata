@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import EmptyState from '../components/EmptyState'
+import Pagination from '../components/Pagination'
 import ProductForm from '../components/ProductForm'
 import Sheet from '../components/Sheet'
 import { useI18n } from '../hooks/useI18n'
@@ -17,6 +18,9 @@ import { scoreAgainst } from '../utils/fuzzyMatch'
 import { UNIT_LABEL_KEYS } from '../utils/units'
 import type { Product } from '../types'
 
+/** Long lists are paged so a busy shop never scrolls through hundreds of rows. */
+const PAGE_SIZE = 25
+
 export default function Products() {
   const { t } = useI18n()
   const user = useAppStore((s) => s.user)
@@ -26,6 +30,7 @@ export default function Products() {
   const [failed, setFailed] = useState(false)
   const [reloadKey, setReloadKey] = useState(0)
   const [search, setSearch] = useState('')
+  const [page, setPage] = useState(0)
   const [editing, setEditing] = useState<Product | 'new' | null>(null)
   const [busy, setBusy] = useState(false)
 
@@ -57,6 +62,10 @@ export default function Products() {
     return [...filtered].sort((a, b) => a.name.localeCompare(b.name, 'ur'))
   }, [products, search])
 
+  const pageCount = Math.max(1, Math.ceil(visible.length / PAGE_SIZE))
+  const currentPage = Math.min(page, pageCount - 1)
+  const paged = visible.slice(currentPage * PAGE_SIZE, (currentPage + 1) * PAGE_SIZE)
+
   async function save(input: ProductInput) {
     if (!uid || !editing) return
     setBusy(true)
@@ -87,7 +96,7 @@ export default function Products() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">{t('navProducts')}</h1>
+        <h1 className="page-title">{t('navProducts')}</h1>
         <button type="button" onClick={() => setEditing('new')} className="btn-primary px-4 text-sm">
           + {t('addProduct')}
         </button>
@@ -102,7 +111,10 @@ export default function Products() {
           type="search"
           className="input"
           value={search}
-          onChange={(event) => setSearch(event.target.value)}
+          onChange={(event) => {
+            setSearch(event.target.value)
+            setPage(0)
+          }}
           placeholder={t('searchProducts')}
         />
       </div>
@@ -139,7 +151,7 @@ export default function Products() {
 
       {visible.length > 0 && (
         <ul className="space-y-3">
-          {visible.map((product) => {
+          {paged.map((product) => {
             const out = product.stock <= 0
             const low = !out && product.stock <= product.lowStockAt
             return (
@@ -177,6 +189,16 @@ export default function Products() {
             )
           })}
         </ul>
+      )}
+
+      {!loading && !failed && (
+        <Pagination
+          page={currentPage}
+          pageCount={pageCount}
+          total={visible.length}
+          pageSize={PAGE_SIZE}
+          onChange={setPage}
+        />
       )}
 
       <Sheet

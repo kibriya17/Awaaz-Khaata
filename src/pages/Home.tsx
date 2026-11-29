@@ -112,13 +112,17 @@ export default function Home() {
 
   return (
     <div className="space-y-4">
-      <header>
+      <header className="px-1">
         <p className="text-sm text-slate-500 dark:text-slate-400">
           {t('greeting')}
-          {shop?.ownerName ? `, ${shop.ownerName}` : ''}
+          {shop?.ownerName ? `، ${shop.ownerName}` : ''}
         </p>
-        <h1 className="text-2xl font-bold">{shop?.name || t('appName')}</h1>
-        <p className="nums text-xs text-slate-500 dark:text-slate-400">{formatDate(new Date())}</p>
+        <h1 className="text-[26px] font-extrabold leading-tight tracking-tight">
+          {shop?.name || t('appName')}
+        </h1>
+        <p className="nums mt-0.5 text-xs text-slate-400 dark:text-slate-500">
+          {formatDate(new Date())}
+        </p>
       </header>
 
       {failed && (
@@ -136,22 +140,30 @@ export default function Home() {
       )}
 
       <section
-        className="rounded-2xl bg-gradient-to-br from-primary-600 to-primary-800 p-5 text-white shadow-card"
+        className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary-600 via-primary-700 to-emerald-900 p-5 text-white shadow-lift ring-1 ring-primary-500/30"
         aria-label={t('totalOutstanding')}
       >
-        <p className="text-sm font-semibold text-primary-100">{t('totalOutstanding')}</p>
-        <p className="nums mt-1 text-4xl font-extrabold">{formatCurrency(data.outstanding)}</p>
-        <p className="mt-1 text-xs text-primary-100">{t('outstandingHint')}</p>
-        <div className="mt-3 flex gap-2">
+        <span
+          className="pointer-events-none absolute -end-10 -top-12 h-36 w-36 rounded-full bg-white/10 blur-xl"
+          aria-hidden="true"
+        />
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary-100/90">
+          {t('totalOutstanding')}
+        </p>
+        <p className="nums mt-1.5 text-[38px] font-extrabold leading-none tracking-tight">
+          {formatCurrency(data.outstanding)}
+        </p>
+        <p className="mt-1.5 text-xs text-primary-100/80">{t('outstandingHint')}</p>
+        <div className="mt-4 flex gap-2">
           <Link
             to="/customers"
-            className="min-h-[40px] rounded-xl bg-white/15 px-3 py-2 text-xs font-bold text-white"
+            className="flex min-h-[40px] items-center rounded-xl bg-white/15 px-3 py-2 text-xs font-bold text-white ring-1 ring-white/20 backdrop-blur-sm transition hover:bg-white/25"
           >
             {t('navCustomers')}
           </Link>
           <Link
             to="/reminders"
-            className="min-h-[40px] rounded-xl bg-white/15 px-3 py-2 text-xs font-bold text-white"
+            className="flex min-h-[40px] items-center rounded-xl bg-white/15 px-3 py-2 text-xs font-bold text-white ring-1 ring-white/20 backdrop-blur-sm transition hover:bg-white/25"
           >
             {t('remindersDue')} · {data.reminders.length}
           </Link>

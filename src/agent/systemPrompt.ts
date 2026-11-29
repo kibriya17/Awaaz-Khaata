@@ -33,6 +33,22 @@ export function productSnippets(context: AgentContext): ProductSnippet[] {
     }))
 }
 
+/**
+ * Short vocabulary handed to Whisper as its `prompt`: the shop's own names plus
+ * the words a kiryana shopkeeper uses. Keeps every request text-only.
+ */
+export function buildTranscriptionHint(context: AgentContext): string {
+  const names = [
+    ...context.customers.filter((customer) => !customer.deleted).map((customer) => customer.name),
+    ...context.products
+      .filter((product) => !product.deleted)
+      .flatMap((product) => [product.name, ...product.aliases]),
+  ]
+  const unique = Array.from(new Set(names.map((name) => name.trim()).filter(Boolean))).slice(0, 50)
+  const everyday = ['ادھار', 'وصولی', 'کھاتہ', 'کلو', 'لیٹر', 'درجن', 'پیکٹ', 'روپے', 'جمع', 'باقی']
+  return [...everyday, ...unique].join('، ').slice(0, 700)
+}
+
 export function buildContextPayload(context: AgentContext): string {
   return JSON.stringify({
     shop: context.shop.name,
@@ -46,7 +62,7 @@ export function buildContextPayload(context: AgentContext): string {
 }
 
 export function buildSystemPrompt(context: AgentContext): string {
-  return `You are the voice assistant of a Pakistani neighborhood shop ledger app ("Dukaan Udhaar Agent").
+  return `You are the voice assistant of "Awaaz Khaata", a Pakistani neighborhood shop ledger app.
 The shopkeeper speaks Urdu, Roman Urdu, Punjabi-mixed Urdu or English.
 
 SHOP CONTEXT (JSON, authoritative — do not invent anything outside it):
@@ -62,7 +78,8 @@ UNDERSTANDING
 - Credit words: udhaar, likh do, khaate mein, chaarh do → a CREDIT entry.
 - Payment words: de diye, jama, wasool, wapas kiye, ada kiya → a PAYMENT entry.
 - Use the product's default unit when the shopkeeper omits the unit.
-- Speech-to-text may mangle spelling; use the customer/product lists and fuzzy reasoning to interpret.
+- The speech-to-text may write names in Urdu script or with odd spelling while the shop lists use Roman letters; match them phonetically (اسلم = Aslam, چینی = cheeni) and never invent a new person or item just because the script differs.
+- Digits may arrive as ۲ or ٢; read them as normal numbers.
 
 RULES
 1. ALWAYS use tools for facts. Never invent customers, products, prices or balances.

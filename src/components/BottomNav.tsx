@@ -41,9 +41,9 @@ export default function BottomNav() {
               end={to === '/'}
               className={({ isActive }) =>
                 [
-                  'flex min-h-[56px] flex-col items-center justify-center gap-1 rounded-xl px-1 py-1 text-[11px] font-semibold transition',
+                  'flex min-h-[56px] flex-col items-center justify-center gap-1 rounded-2xl px-1 py-1 text-[11px] font-semibold transition',
                   isActive
-                    ? 'text-primary-700 dark:text-primary-400'
+                    ? 'bg-primary-50 text-primary-700 dark:bg-primary-900/25 dark:text-primary-300'
                     : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200',
                 ].join(' ')
               }

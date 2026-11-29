@@ -37,7 +37,9 @@ export const AGENT_TEMPERATURE = 0.2
 export const GROQ_API_KEY = import.meta.env.VITE_GROQ_API_KEY?.trim() ?? ''
 export const GROQ_BASE_URL = 'https://api.groq.com/openai/v1'
 export const GROQ_MODEL = import.meta.env.VITE_GROQ_MODEL?.trim() || 'openai/gpt-oss-120b'
-export const GROQ_STT_MODEL = import.meta.env.VITE_GROQ_STT_MODEL?.trim() || 'whisper-large-v3-turbo'
+// `whisper-large-v3` (not `-turbo`) is noticeably more accurate on Urdu speech,
+// which matters more than the small latency gain of the turbo model here.
+export const GROQ_STT_MODEL = import.meta.env.VITE_GROQ_STT_MODEL?.trim() || 'whisper-large-v3'
 
 /** True when the Groq key was supplied; otherwise Firebase AI Logic is used. */
 export const isGroqConfigured = Boolean(GROQ_API_KEY)

@@ -10,7 +10,7 @@ import Sheet from './Sheet'
 import { AlertIcon, MicIcon } from './Icons'
 import { useI18n } from '../hooks/useI18n'
 import { isAudioRecordingSupported, speak, stopSpeaking, VoiceRecorder } from '../agent/audio'
-import { AGENT_TIMEOUT_MS, MAX_RECORDING_MS, isGroqConfigured } from '../agent/config'
+import { AGENT_TIMEOUT_MS, MAX_RECORDING_MS } from '../agent/config'
 import { saveDraft } from '../agent/draftSaver'
 import { agentErrorDetail, agentErrorKey } from '../agent/errors'
 import { runAgent } from '../agent/runAgent'
@@ -626,7 +626,7 @@ export default function VoiceSheet({ open, onClose }: Props) {
 
         {showMicButton && (
           <p className="text-center text-[11px] text-slate-400 dark:text-slate-500">
-            🎙 {t('recording')} · {isGroqConfigured ? 'Groq' : 'Gemini'}
+            {t('tapToSpeak')}
           </p>
         )}
       </div>

@@ -90,7 +90,12 @@ function findCustomer(context: AgentContext, query: string) {
   const ranked = rankMatches(
     clean,
     context.customers.filter((customer) => !customer.deleted),
-    (customer) => [customer.name, customer.nickname, normalizeText(customer.name)],
+    (customer) => [
+      customer.name,
+      customer.nickname,
+      normalizeText(customer.name),
+      normalizeText(customer.nickname),
+    ],
     0.55,
   )
 
@@ -454,7 +459,12 @@ export async function executeTool(
       const ranked = rankMatches(
         asString(args.query),
         context.products.filter((product) => !product.deleted),
-        (product) => [product.name, ...product.aliases, normalizeText(product.name)],
+        (product) => [
+          product.name,
+          ...product.aliases,
+          normalizeText(product.name),
+          ...product.aliases.map((alias) => normalizeText(alias)),
+        ],
         0.55,
       )
       const matches = ranked.slice(0, 5).map(({ item, score }) => ({

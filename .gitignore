@@ -37,3 +37,14 @@ ui-debug.log
 # misc
 coverage/
 *.tsbuildinfo
+
+# android / apk toolchain
+.android-tools/
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
+android/app/src/main/assets/public/
+*.apk
+*.aab
+apk/*.apk

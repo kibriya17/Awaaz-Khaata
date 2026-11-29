@@ -27,7 +27,7 @@ import {
 } from './config'
 import { chatWithTools, toGroqTools, transcribeAudio, type GroqMessage } from './groq'
 import { parseAgentReply } from './parseReply'
-import { buildSystemPrompt } from './systemPrompt'
+import { buildSystemPrompt, buildTranscriptionHint } from './systemPrompt'
 import { executeTool } from './toolHandlers'
 import { functionDeclarations } from './tools'
 import type { AgentContext, AgentRunResult } from './types'
@@ -74,7 +74,12 @@ async function runGroqAgent(params: RunAgentParams): Promise<AgentRunResult> {
     // command budget so the LLM still has time to plan a draft.
     const budget = Math.min(remaining() - 8_000, 45_000)
     if (budget < 3_000) throw timeoutError()
-    transcript = await transcribeAudio(params.audioBlob, params.context.lang, budget)
+    transcript = await transcribeAudio(
+      params.audioBlob,
+      params.context.lang,
+      budget,
+      buildTranscriptionHint(params.context),
+    )
   }
   if (!transcript) throw new Error('empty_transcript')
 

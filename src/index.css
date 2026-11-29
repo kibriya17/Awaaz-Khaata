@@ -13,7 +13,13 @@
   }
 
   body {
-    @apply bg-slate-100 text-slate-900 antialiased;
+    @apply bg-slate-50 text-slate-900 antialiased;
+  }
+
+  /* A soft light wash from the top; dark mode stays flat and calm. */
+  html:not(.dark) body {
+    background-image: radial-gradient(120% 55% at 50% 0%, #ecfdf5 0%, rgba(248, 250, 252, 0) 62%);
+    background-attachment: fixed;
   }
 
   /* Urdu script gets Nastaliq with generous line-height; English uses Inter. */
@@ -59,7 +65,16 @@
   }
 
   .card {
-    @apply rounded-2xl bg-white p-4 shadow-card ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800;
+    @apply rounded-3xl bg-white p-4 shadow-card ring-1 ring-slate-900/[0.05]
+      dark:bg-slate-900 dark:ring-white/[0.06];
+  }
+
+  .page-title {
+    @apply text-[22px] font-extrabold tracking-tight text-slate-900 dark:text-white;
+  }
+
+  .card-hover {
+    @apply transition duration-150 hover:-translate-y-px hover:shadow-lift;
   }
 
   .btn {

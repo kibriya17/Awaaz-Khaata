@@ -21,10 +21,10 @@ export default defineConfig({
       ],
       manifest: {
         id: '/',
-        name: 'Dukaan Udhaar Agent',
-        short_name: 'Udhaar',
+        name: 'Awaaz Khaata',
+        short_name: 'Khaata',
         description:
-          'Bolo aur udhaar likhwao — a voice-first credit ledger for Pakistani kiryana shops.',
+          'Bolein aur khata khud likha jaye — an Urdu-first udhaar ledger for Pakistani kiryana shops.',
         lang: 'ur',
         dir: 'rtl',
         start_url: '/',

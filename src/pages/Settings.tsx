@@ -165,7 +165,7 @@ export default function Settings() {
 
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-bold">{t('navSettings')}</h1>
+      <h1 className="page-title">{t('navSettings')}</h1>
 
       <section className="card space-y-3" aria-labelledby="shop-section">
         <h2 id="shop-section" className="text-sm font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
@@ -351,7 +351,6 @@ export default function Settings() {
           >
             <p className="text-sm font-bold">{aiResult.ok ? t('aiOk') : t('aiError')}</p>
             <p className="mt-1 font-mono text-[11px] break-words opacity-80">{aiResult.message}</p>
-            <p className="mt-1 font-mono text-[11px] opacity-60">model: {aiResult.model}</p>
           </div>
         )}
       </section>

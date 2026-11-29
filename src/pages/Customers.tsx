@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import CustomerCard from '../components/CustomerCard'
 import CustomerForm from '../components/CustomerForm'
 import EmptyState from '../components/EmptyState'
+import Pagination from '../components/Pagination'
 import Sheet from '../components/Sheet'
 import { useI18n } from '../hooks/useI18n'
 import { addCustomer, subscribeCustomers, type CustomerInput } from '../services/customers'
@@ -12,6 +13,9 @@ import { scoreAgainst } from '../utils/fuzzyMatch'
 import type { Customer } from '../types'
 
 type SortMode = 'balance' | 'name' | 'recent'
+
+/** Long lists are paged so a busy shop never scrolls through hundreds of rows. */
+const PAGE_SIZE = 25
 
 export default function Customers() {
   const { t } = useI18n()
@@ -24,6 +28,7 @@ export default function Customers() {
   const [failed, setFailed] = useState(false)
   const [reloadKey, setReloadKey] = useState(0)
   const [search, setSearch] = useState('')
+  const [page, setPage] = useState(0)
   const [sort, setSort] = useState<SortMode>('balance')
   const [overdueOnly, setOverdueOnly] = useState(false)
   const [showAdd, setShowAdd] = useState(false)
@@ -72,6 +77,10 @@ export default function Customers() {
     })
   }, [customers, search, sort, overdueOnly, reminderDays])
 
+  const pageCount = Math.max(1, Math.ceil(visible.length / PAGE_SIZE))
+  const currentPage = Math.min(page, pageCount - 1)
+  const paged = visible.slice(currentPage * PAGE_SIZE, (currentPage + 1) * PAGE_SIZE)
+
   async function handleAdd(input: CustomerInput) {
     if (!uid) return
     setBusy(true)
@@ -89,7 +98,7 @@ export default function Customers() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">{t('navCustomers')}</h1>
+        <h1 className="page-title">{t('navCustomers')}</h1>
         <button type="button" onClick={() => setShowAdd(true)} className="btn-primary px-4 text-sm">
           + {t('addCustomer')}
         </button>
@@ -104,7 +113,10 @@ export default function Customers() {
           type="search"
           className="input"
           value={search}
-          onChange={(event) => setSearch(event.target.value)}
+          onChange={(event) => {
+            setSearch(event.target.value)
+            setPage(0)
+          }}
           placeholder={t('searchCustomers')}
         />
       </div>
@@ -123,7 +135,10 @@ export default function Customers() {
           <button
             key={value}
             type="button"
-            onClick={() => setSort(value)}
+            onClick={() => {
+              setSort(value)
+              setPage(0)
+            }}
             aria-pressed={sort === value}
             className={`chip ${
               sort === value
@@ -136,7 +151,10 @@ export default function Customers() {
         ))}
         <button
           type="button"
-          onClick={() => setOverdueOnly((value) => !value)}
+          onClick={() => {
+            setOverdueOnly((value) => !value)
+            setPage(0)
+          }}
           aria-pressed={overdueOnly}
           className={`chip ${
             overdueOnly
@@ -179,12 +197,22 @@ export default function Customers() {
 
       {!loading && visible.length > 0 && (
         <ul className="space-y-3">
-          {visible.map((customer) => (
+          {paged.map((customer) => (
             <li key={customer.id}>
               <CustomerCard customer={customer} reminderDays={reminderDays} />
             </li>
           ))}
         </ul>
+      )}
+
+      {!loading && !failed && (
+        <Pagination
+          page={currentPage}
+          pageCount={pageCount}
+          total={visible.length}
+          pageSize={PAGE_SIZE}
+          onChange={setPage}
+        />
       )}
 
       <Sheet open={showAdd} title={t('addCustomer')} onClose={() => setShowAdd(false)}>

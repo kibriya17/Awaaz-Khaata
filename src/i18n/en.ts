@@ -2,9 +2,9 @@ import type { ur } from './ur'
 
 /** English UI strings — must mirror every key in `ur.ts`. */
 export const en: typeof ur = {
-  appName: 'Dukaan Udhaar Agent',
-  shortName: 'Udhaar',
-  tagline: 'Speak, and your udhaar is written — books always balanced',
+  appName: 'Awaaz Khaata',
+  shortName: 'Khaata',
+  tagline: 'Speak once, the ledger writes itself — books always balanced',
 
   // ---- auth ----
   login: 'Log in',
@@ -14,7 +14,7 @@ export const en: typeof ur = {
   shopName: 'Shop name',
   ownerName: 'Owner name',
   tryDemo: 'Try Demo',
-  demoHint: 'For judges: enter a pre-filled demo shop with one tap',
+  demoHint: 'Open a pre-filled demo shop with one tap',
   demoNotConfigured:
     'Demo account is not configured. Add VITE_DEMO_EMAIL and VITE_DEMO_PASSWORD to .env.',
   continueWithGoogle: 'Continue with Google',
@@ -121,6 +121,9 @@ export const en: typeof ur = {
   sortBalance: 'Balance',
   sortName: 'Name',
   sortRecent: 'Recent',
+  prevPage: 'Previous',
+  nextPage: 'Next',
+  paginationLabel: 'Pagination',
   overdueOnly: 'Overdue only',
   overdue: 'Overdue',
   noCustomers: 'No customers yet',
@@ -206,7 +209,7 @@ export const en: typeof ur = {
   voiceTitle: 'Speak to record',
   micLabel: 'Open voice assistant',
   micExplain:
-    'The mic needs permission to record. Your voice is sent to Gemini only to understand the command and is not stored.',
+    'The mic needs permission to record. Your voice is sent only to understand the command and is never stored.',
   recording: 'Listening…',
   understanding: 'Understanding…',
   aiSlow: 'This is taking a while — the connection may be slow. Wait, or type the command below.',
@@ -219,22 +222,22 @@ export const en: typeof ur = {
   micDenied: 'Microphone permission was denied. Allow the mic in your browser, or type below.',
   micUnsupported: 'This browser cannot record audio. Please type instead.',
   offlineVoice: 'Voice needs internet. You are offline — type or use manual entry.',
-  aiError: 'Could not reach the AI. Try again or use manual entry.',
+  aiError: 'Could not reach the voice service. Try again or use manual entry.',
   aiQuota:
-    'The AI quota is used up. Try later, or add a free Groq key (VITE_GROQ_API_KEY in .env) to switch provider.',
-  aiBlocked: 'AI access was refused. Check AI Logic and App Check in Firebase.',
+    'The voice service quota is used up. Try later, or add a free Groq key (VITE_GROQ_API_KEY in .env) to switch service.',
+  aiBlocked: 'The voice service refused access. Check AI Logic and App Check in Firebase.',
   aiGroqKey:
     'Groq rejected this key (401). Check VITE_GROQ_API_KEY in .env — it must be the full key starting with gsk_ — then rebuild and reopen the app (Vite inlines the key at build time).',
   aiNotEnabled:
-    'AI Logic (Gemini) is not enabled for this project. Firebase Console → Build → AI Logic → Get started, choose “Gemini Developer API”, then try again.',
+    'The voice service is not enabled for this project. Firebase Console → Build → AI Logic → Get started, choose “Gemini Developer API”, then try again.',
   aiAppCheck:
     'App Check refused the request. Register the web app with reCAPTCHA v3 in Firebase App Check and add a debug token for localhost.',
-  aiTimeout: 'AI did not answer in time. Check the internet and Firebase App Check, then try again.',
-  aiStatus: 'AI connection',
-  aiStatusHint: 'Check Gemini (Firebase AI Logic) — this is where mic errors are diagnosed.',
-  aiTest: 'Test AI',
+  aiTimeout: 'The voice service did not answer in time. Check your internet and try again.',
+  aiStatus: 'Voice service',
+  aiStatusHint: 'Check the connection to the voice service — this is where mic errors are diagnosed.',
+  aiTest: 'Test service',
   aiTesting: 'Testing…',
-  aiOk: 'AI is responding ✓',
+  aiOk: 'Service is responding ✓',
   samajhNahi: "I didn't catch that — speak again or type it.",
   understood: 'You said',
   replyLabel: 'Reply',
@@ -290,7 +293,7 @@ export const en: typeof ur = {
 
   // ---- settings ----
   voiceReplies: 'Spoken replies',
-  voiceRepliesHint: 'The assistant also speaks its answer aloud',
+  voiceRepliesHint: 'Also speak the answer aloud',
   reminderDaysLabel: 'Reminder days',
   reminderDaysHint: 'A customer joins reminders after this many days without payment',
   templatesTitle: 'WhatsApp messages',
@@ -312,7 +315,7 @@ export const en: typeof ur = {
   installOpenHint: 'You can also pick “Install app” from the browser menu.',
   offlineBanner: 'You are offline — entries are saved and sync later',
   demoData: 'Demo data',
-  demoDataHint: 'Load 12 customers, 15 products and 60 entries across 30 days for judges.',
+  demoDataHint: 'Load 12 customers, 15 products and 60 entries across 30 days.',
   seedDemo: 'Load demo data',
   seeding: 'Loading demo data…',
   seedDone: 'Demo data ready',
