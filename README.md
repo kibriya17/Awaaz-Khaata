@@ -228,6 +228,40 @@ needs the App Check debug token registered (section 8.1, step 5).
 
 ## 9. Deployment
 
+### 9.1 Live demo on free Firebase Hosting (same project, no new service)
+
+The web app and the APK are both published by one `firebase deploy`, on the free
+Spark plan of the project already in `.firebaserc` (`awaaz-khata`):
+
+```bash
+npm run build          # web bundle + service worker
+npm run deploy:hosting # copies the APK into dist/ and deploys
+```
+
+Result:
+
+| URL | What it is |
+| --- | --- |
+| `https://awaaz-khata.web.app` | The app itself — open it in any phone/desktop browser, sign in, test. Installable as a PWA. |
+| `https://awaaz-khata.web.app/awaaz-khaata-apk.zip` | APK download (zipped — the free Spark plan refuses to serve a raw `.apk` as an executable). Unzip, then tap the `.apk` to install. |
+
+Notes:
+
+- Nothing new to sign up for: same Firebase project, same free plan, no card.
+- `scripts/stage-apk.mjs` runs automatically in `deploy:hosting`: it drops any
+  raw `.apk` from `dist/` (which would fail the deploy) and publishes
+  `awaaz-khaata-apk.zip` instead.
+- `awaaz-khata.web.app` is already an authorised Auth domain. If you later use a
+  custom domain, add it under Authentication → Settings → Authorized domains.
+- Every later change: `npm run build && npm run deploy:hosting` updates the
+  website automatically for everyone (service worker `autoUpdate`). The APK is
+  static, so for a new APK run `npm run apk` first — the download link stays the
+  same and always serves the newest file.
+- The Groq key ships inside the public bundle (see section 13); rotate it after
+  the demo, or move the call behind a Cloud Function.
+
+### 9.2 Full deploy (hosting + Firestore rules + indexes)
+
 ```bash
 npm run build
 npm i -g firebase-tools

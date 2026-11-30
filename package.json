@@ -11,6 +11,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "deploy": "firebase deploy --only hosting,firestore:rules,firestore:indexes",
+    "deploy:hosting": "node scripts/stage-apk.mjs && firebase deploy --only hosting",
+    "host:apk": "node scripts/stage-apk.mjs",
     "deploy:rules": "firebase deploy --only firestore:rules,firestore:indexes",
     "icons": "node scripts/generate-icons.mjs",
     "apk": "bash scripts/build-apk.sh",
