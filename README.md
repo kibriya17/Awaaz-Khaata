@@ -1,4 +1,4 @@
-# Dukaan Udhaar Agent — دکان ادھار ایجنٹ
+# Awaaz Khaata
 
 **Bolo, aur udhaar likh jayega.** A voice-first PWA that keeps a Pakistani kiryana
 shop's credit ledger ("udhaar") accurate — the shopkeeper speaks in Urdu, Roman
