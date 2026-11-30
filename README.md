@@ -5,6 +5,8 @@ shop's credit ledger ("udhaar") accurate — the shopkeeper speaks in Urdu, Roma
 Urdu or English, and a Gemini agent prepares each entry for one-tap confirmation.
 
 ---
+live link:
+https://awaaz-khata.web.app
 
 ## 1. The problem
 
